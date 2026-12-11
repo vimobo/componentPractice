@@ -39,7 +39,6 @@ for (const data of productos)
             data.precio * buyingAmount,
             buyingAmount,
             () => {
-                while (importes.lastChild)
                     importes.lastChild.remove();
             }
         );

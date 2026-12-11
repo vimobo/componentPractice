@@ -3,7 +3,7 @@
 export function crearProductCard(nombre, precio, stock, img, addStock, reduceStock) {
 
     let div = document.createElement("div");
-    div.className = "sumary";
+    div.className = "card";
 
     let cardImg = document.createElement("img");
     cardImg.src = img;
@@ -18,12 +18,21 @@ export function crearProductCard(nombre, precio, stock, img, addStock, reduceSto
     cardPrecio.textContent = precio + "€";
 
     let addButton = document.createElement("button");
-    addButton.addEventListener("click", addStock);
+        addButton.addEventListener("click", (e) =>{
+        e.preventDefault();
+        addStock;
+    })
     addButton.textContent = "+";
+
 
     let reduceButton = document.createElement("button");
     reduceButton.textContent = "-";
-    addButton.addEventListener("click", reduceStock);
+
+    reduceButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        reduceStock;
+    })
+
 
     div.appendChild(cardImg);
     div.appendChild(cardH3);

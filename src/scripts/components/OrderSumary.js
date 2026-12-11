@@ -18,7 +18,10 @@ export function orderSummary(total, nProductos, envioGratis, onVaciarCarrito) {
     let button = document.createElement("button");
     button.textContent = "Delete";
 
-    button.addEventListener("click", onVaciarCarrito);
+    button.addEventListener("click", (e) =>{
+        e.preventDefault();
+        onVaciarCarrito;
+    })
 
     div.appendChild(h3);
     div.appendChild(cardTotal);
