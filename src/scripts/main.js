@@ -27,7 +27,9 @@ for (const data of productos)
 
     document.getElementById("cards-container").appendChild(card);
 
-    card.addEventListener("click", () => {
+    card.addEventListener("click", event => {
+        event.preventDefault();
+        
         const buyingAmount = seleccion[data.id];
 
         if (!buyingAmount)

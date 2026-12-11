@@ -60,3 +60,16 @@
 .card button:last-of-type {
     color: red;
 }
+
+#importes {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    > * {
+        width: 100%;
+        max-width: 600px;
+    }
+}
