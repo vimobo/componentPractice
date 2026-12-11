@@ -16,6 +16,7 @@ export function orderSummary(total, nProductos, envioGratis, onVaciarCarrito) {
     cardEnvioGratis.textContent = envioGratis ? "envio gratis" : "envio NO gratis";
 
     let button = document.createElement("button");
+    button.textContent = "Delete";
 
     button.addEventListener("click", onVaciarCarrito);
 
@@ -23,6 +24,7 @@ export function orderSummary(total, nProductos, envioGratis, onVaciarCarrito) {
     div.appendChild(cardTotal);
     div.appendChild(cardNProductos);
     div.appendChild(cardEnvioGratis);
+    div.appendChild(button);
 
     return div;
 }
