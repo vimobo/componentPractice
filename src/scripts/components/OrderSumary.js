@@ -1,4 +1,4 @@
-function orderSumary(total, nProductos, envioGratis, onVaciarCarrito) {
+export function orderSummary(total, nProductos, envioGratis, onVaciarCarrito) {
 
     let div = document.createElement("div");
     div.className = "sumary";
@@ -23,4 +23,6 @@ function orderSumary(total, nProductos, envioGratis, onVaciarCarrito) {
     div.appendChild(cardTotal);
     div.appendChild(cardNProductos);
     div.appendChild(cardEnvioGratis);
+
+    return div;
 }

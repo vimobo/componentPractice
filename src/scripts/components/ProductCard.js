@@ -1,7 +1,6 @@
-const { createElement } = require("react");
 
     
-    function crearProductoCard(nombre, precio, stock, img, addStock, reduceStock) {
+export    function crearProductCard(nombre, precio, stock, img, addStock, reduceStock) {
 
         let div = document.createElement("div");
         div.className = "card";
@@ -32,4 +31,6 @@ const { createElement } = require("react");
         div.appendChild(cardPrecio);
         div.appendChild(addButton);
         div.appendChild(reduceButton);
+
+        return div;
     }
