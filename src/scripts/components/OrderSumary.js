@@ -23,4 +23,5 @@ function orderSumary(total, nProductos, envioGratis, onVaciarCarrito) {
     div.appendChild(cardTotal);
     div.appendChild(cardNProductos);
     div.appendChild(cardEnvioGratis);
+
 }

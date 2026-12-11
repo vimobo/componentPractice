@@ -1,35 +1,34 @@
-const { createElement } = require("react");
+function crearProductCard(nombre, precio, stock, img, addStock, reduceStock) {
 
-    
-    function crearProductoCard(nombre, precio, stock, img, addStock, reduceStock) {
+    let div = document.createElement("div");
+    div.className = "card";
 
-        let div = document.createElement("div");
-        div.className = "card";
+    let cardImg = document.createElement("img");
+    cardImg.src = img;
 
-        let cardImg = document.createElement("img");
-        cardImg.src = img;
-        
-        let cardH3 = document.createElement("h3");
-        cardH3.textContent = nombre;
+    let cardH3 = document.createElement("h3");
+    cardH3.textContent = nombre;
 
-        let cardStock = document.createElement("p");
-        cardStock.textContent = "stock: " + stock;
+    let cardStock = document.createElement("p");
+    cardStock.textContent = "stock: " + stock;
 
-        let cardPrecio = document.createElement("p");
-        cardPrecio.textContent = precio + "€";
+    let cardPrecio = document.createElement("p");
+    cardPrecio.textContent = precio + "€";
 
-        let addButton = document.createElement("button");
-        addButton.addEventListener("click", addStock);
-        addButton.textContent = "+";
+    let addButton = document.createElement("button");
+    addButton.addEventListener("click", addStock);
+    addButton.textContent = "+";
 
-        let reduceButton = document.createElement("button");
-        reduceButton.textContent = "-";
-        addButton.addEventListener("click", reduceStock);
+    let reduceButton = document.createElement("button");
+    reduceButton.textContent = "-";
+    addButton.addEventListener("click", reduceStock);
+    addButton.textContent = "Delete Carro";
 
-        div.appendChild(cardImg);
-        div.appendChild(cardH3);
-        div.appendChild(cardStock);
-        div.appendChild(cardPrecio);
-        div.appendChild(addButton);
-        div.appendChild(reduceButton);
-    }
+    div.appendChild(cardImg);
+    div.appendChild(cardH3);
+    div.appendChild(cardStock);
+    div.appendChild(cardPrecio);
+    div.appendChild(addButton);
+    div.appendChild(reduceButton);
+
+}
