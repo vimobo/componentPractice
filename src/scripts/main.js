@@ -1,13 +1,41 @@
+import { crearProductCard } from "./components/ProductCard.js";
+import { crearOrderSummary } from "./components/OrderSummary.js";
+
+
 const productos = [
-  { id: 1, nombre: "Teclado Mecánico RGB", precio: 65, stock: 4 },
-  { id: 2, nombre: "Ratón Inalámbrico Pro", precio: 45, stock: 2 },
-  { id: 3, nombre: "Alfombrilla XL", precio: 18, stock: 10 }
+    { id: 1, nombre: "Teclado Mecánico RGB", precio: 65, stock: 4 },
+    { id: 2, nombre: "Ratón Inalámbrico Pro", precio: 45, stock: 2 },
+    { id: 3, nombre: "Alfombrilla XL", precio: 18, stock: 10 }
 ];
 
 // Ejemplo de estado de cantidades seleccionadas: { [idProducto]: cantidad }
 let seleccion = {
-  1: 0,
-  2: 0,
-  3: 0
+    1: 5,
+    2: 2,
+    3: 7
 };
 
+const importes = document.getElementById("importes");
+
+for (const data of productos)
+{
+    const card = crearProductCard(
+        data.nombre, data.precio, data.stock, data.img || "",
+        () => data.stock++,
+        () => data.stock = Math.max(0, data.stock - 1)
+    );
+
+    document.getElementById("cards-container").appendChild(card);
+
+    card.addEventListener("click", () => {
+        const summary = crearOrderSummary(
+            data.precio * (seleccion[data.id] || 0),
+            data.stock,
+            () => {
+                while (importes.lastChild)
+                    importes.lastChild.remove();
+            }
+        );
+        importes.appendChild(summary);
+    })
+}

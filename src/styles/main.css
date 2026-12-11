@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+#cards-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.card {
+    cursor: pointer;
+
+    padding: 1rem;;
+
+    border-radius: 15px;
+    box-shadow: 0 0 2px 0 black;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.precio {
+    color: green;
+}
+
+.stock {
+
+}
+
+.img {
+    margin-bottom: 1rem;
+}
+
+.card button {
+    width: 95%;
+
+    margin-top: 0.3rem;
+    margin-bottom: 0.3rem;
+
+    cursor: pointer;
+
+    outline: 0;
+    border: 0;
+
+    font-weight: bolder;
+    font-size: 1.2rem;
+}
+
+.card button:first-of-type {
+    color: green;
+}
+
+.card button:last-of-type {
+    color: red;
+}
