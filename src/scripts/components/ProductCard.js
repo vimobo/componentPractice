@@ -1,7 +1,6 @@
-function crearProductCard(nombre, precio, stock, img, addStock, reduceStock) {
 
-    let div = document.createElement("div");
-    div.className = "card";
+    
+export function crearProductCard(nombre, precio, stock, img, addStock, reduceStock) {
 
     let cardImg = document.createElement("img");
     cardImg.src = img;
@@ -24,11 +23,12 @@ function crearProductCard(nombre, precio, stock, img, addStock, reduceStock) {
     addButton.addEventListener("click", reduceStock);
     addButton.textContent = "Delete Carro";
 
-    div.appendChild(cardImg);
-    div.appendChild(cardH3);
-    div.appendChild(cardStock);
-    div.appendChild(cardPrecio);
-    div.appendChild(addButton);
-    div.appendChild(reduceButton);
+        div.appendChild(cardImg);
+        div.appendChild(cardH3);
+        div.appendChild(cardStock);
+        div.appendChild(cardPrecio);
+        div.appendChild(addButton);
+        div.appendChild(reduceButton);
 
-}
+        return div;
+    }

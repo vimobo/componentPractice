@@ -1,5 +1,5 @@
 import { crearProductCard } from "./components/ProductCard.js";
-import { crearOrderSummary } from "./components/OrderSummary.js";
+import { orderSummary } from "./components/OrderSumary.js";
 
 
 const productos = [
@@ -28,9 +28,14 @@ for (const data of productos)
     document.getElementById("cards-container").appendChild(card);
 
     card.addEventListener("click", () => {
-        const summary = crearOrderSummary(
-            data.precio * (seleccion[data.id] || 0),
-            data.stock,
+        const buyingAmount = seleccion[data.id];
+
+        if (!buyingAmount)
+            return;
+
+        const summary = orderSummary(
+            data.precio * buyingAmount,
+            buyingAmount,
             () => {
                 while (importes.lastChild)
                     importes.lastChild.remove();
